@@ -10,6 +10,7 @@ local needed_servers = {
 	"typescript-language-server",
 	"superhtml",
 	"cssls",
+	"docker-compose-language-service",
 }
 
 local needed_formatters = {
@@ -151,6 +152,15 @@ local servers_config = {
 		},
 	},
 }
+
+vim.filetype.add({
+	filename = {
+		["docker-compose.yaml"] = "yaml.docker-compose",
+		["docker-compose.yml"] = "yaml.docker-compose",
+		["compose.yaml"] = "yaml.docker-compose",
+		["compose.yml"] = "yaml.docker-compose",
+	},
+})
 
 local capabilities = vim.tbl_deep_extend(
 	"force",

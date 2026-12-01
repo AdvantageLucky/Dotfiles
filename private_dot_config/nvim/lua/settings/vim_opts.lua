@@ -81,7 +81,7 @@ vim.cmd("packadd nvim.undotree")
 vim.o.wildmode = "noselect:lastused,full"
 vim.o.wildoptions = "pum"
 vim.api.nvim_create_autocmd("CmdlineChanged", {
-	pattern = { ":", "/", "?" },
+	pattern = { ":", "?" },
 	callback = function()
 		-- no popup while typing a w*/q* command name (:w, :q, :wq, :qa...)
 		if vim.fn.getcmdtype() == ":" and vim.fn.getcmdline():match("^%s*[wq]%a*!?$") then
