@@ -14,18 +14,18 @@ nmap("<leader>m", "<cmd>make<CR>", "execute make command if theres makefile in t
 local builtin = require("telescope.builtin")
 
 -- Telescope Files
-nmap("<C-p>", builtin.find_files, "search files in current file directory")
-nmap("<C-o>", builtin.oldfiles, "find old visited files")
+nmap("<leader>p", builtin.find_files, "search files in current file directory")
+nmap("<leader>o", builtin.oldfiles, "find old visited files")
 
 -- Telescope Strings
-nmap("<C-l>", builtin.live_grep, "grep files in current file directory")
+nmap("<leader>l", builtin.live_grep, "grep files in current file directory")
 
 -- Telescope History
-nmap("<C-c>", builtin.command_history, "command history")
-nmap("<C-s>", builtin.search_history, "search history")
+nmap("<leader>:", builtin.command_history, "command history")
+nmap("<leader>/", builtin.search_history, "search history")
 
 -- Telescope Diagnostics
-nmap("<C-d>", builtin.diagnostics, "find LSP diagnostics in current visited files")
+nmap("<leader>d", builtin.diagnostics, "find LSP diagnostics in current visited files")
 
 -- Telescope Git
 nmap("<leader>gs", builtin.git_status, "git status")
@@ -37,10 +37,9 @@ nmap("<C-{>", "<cmd>Oil<CR>", "file explorer")
 nmap("-", "<cmd> Oil --float<CR>", "floating window file explorer")
 
 -- @LSP
-nmap("K", vim.lsp.buf.hover, "see hover under cursor")
-nmap("<leader>re", vim.lsp.buf.rename, "rename string under cursor")
+-- Built-in defaults (no need to map): K hover, grn rename, grr references,
+-- gri implementation, grt type definition, gra code action, gO document symbols
 nmap("<leader>gd", vim.lsp.buf.definition, "go to definition under cursor")
-nmap("gr", vim.lsp.buf.references, "see references under cursor")
 nmap("<leader>ca", function()
 	require("tiny-code-action").code_action()
 end, "see code actions under cursor with preview")
@@ -49,7 +48,7 @@ nmap("<leader>gf", function() -- format
 end, "format current file if possible")
 
 -- LSP Manager
-nmap("<C-k>", "<cmd>Mason<CR>", "LSP manager")
+nmap("<leader>k", "<cmd>Mason<CR>", "LSP manager")
 
 -- @DIAGNOSTICS
 nmap("<leader>e", vim.diagnostic.open_float, "see current LSP diagnostic under cursor in floating window")
