@@ -38,12 +38,6 @@ local servers_config = {
 					pyflakes = { enabled = false },
 					mccabe = { enabled = false },
 
-					ruff = {
-						enabled = true,
-						extendSelect = { "I" },
-						lineLength = 88,
-					},
-
 					jedi_completion = { enabled = true },
 					jedi_hover = { enabled = true },
 					jedi_references = { enabled = true },
@@ -130,7 +124,7 @@ local servers_config = {
 	--@html
 	superhtml = {
 		cmd = { "superhtml", "lsp" },
-		root_dir = vim.fs.dirname(vim.fs.find({ ".git" }, { upward = true })[1]),
+		root_markers = { ".git" },
 	},
 
 	--@css
@@ -162,23 +156,17 @@ vim.filetype.add({
 	},
 })
 
-local capabilities = vim.tbl_deep_extend(
-	"force",
-	vim.lsp.protocol.make_client_capabilities(),
-	require("cmp_nvim_lsp").default_capabilities(),
-	{
+-- Shared by every server; nvim merges these over its own default capabilities
+vim.lsp.config("*", {
+	capabilities = vim.tbl_deep_extend("force", require("cmp_nvim_lsp").default_capabilities(), {
 		general = {
 			positionEncodings = { "utf-8", "utf-16" },
 		},
-	}
-)
+	}),
+})
 
-local servers = require("mason-lspconfig").get_installed_servers()
-
--- Enable servers (with or without pre-config)
-for _, server in ipairs(servers) do
-	local config = servers_config[server] or {}
-	config.capabilities = capabilities
+-- Per-server overrides. Enabling is done by mason-lspconfig (automatic_enable):
+-- every server installed through Mason gets vim.lsp.enable() once.
+for server, config in pairs(servers_config) do
 	vim.lsp.config(server, config)
-	vim.lsp.enable(server)
 end
