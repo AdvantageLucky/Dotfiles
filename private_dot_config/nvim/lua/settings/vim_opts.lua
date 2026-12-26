@@ -35,6 +35,7 @@ vim.opt.clipboard = "unnamedplus"
 
 -- scrolling
 vim.opt.scrolloff = 999
+vim.opt.scrolloffpad = 1 -- keep the cursor centered at the end of the file too
 
 -- v-block
 vim.opt.virtualedit = "block"
@@ -93,3 +94,11 @@ vim.api.nvim_create_autocmd("CmdlineChanged", {
 
 -- ui
 require("vim._core.ui2").enable({ enable = true })
+
+-- highlight yanked/put text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+	desc = "Flash the yanked or put region",
+	callback = function()
+		vim.hl.hl_op({ higroup = "IncSearch", timeout = 300 })
+	end,
+})

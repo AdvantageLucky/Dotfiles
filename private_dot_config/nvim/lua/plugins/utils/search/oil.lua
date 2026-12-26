@@ -1,5 +1,5 @@
 require("oil").setup({
-	default_file_explorer = false, -- fallback to :Explore
+	default_file_explorer = false, -- fallback to dir
 	use_default_keymaps = true,
 	delete_to_trash = true, -- trash-cli
 	watch_for_changes = true,

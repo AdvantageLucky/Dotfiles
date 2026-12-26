@@ -62,7 +62,7 @@ end, "toggle diagnostics in current file")
 -- vim Builtin Terminal
 nmap("<leader>t", function()
 	vim.cmd.vsplit()
-	vim.api.nvim_win_set_width(0, 40)
+	vim.api.nvim_win_resize(0, 40, -1, { anchor = "right" })
 	vim.cmd.term()
 	vim.cmd.startinsert()
 end, "toggle terminal in right vsplit")
