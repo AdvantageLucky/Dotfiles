@@ -15,9 +15,8 @@
 <h1 align="center">
   Niri + Noctalia setup
 </h1>
-<img width="1920" height="1080" alt="rice_limpio" src="https://github.com/user-attachments/assets/e9004d5c-0888-4837-a724-175401e1d728" />
-<img width="1920" height="1080" alt="rice_lectura" src="https://github.com/user-attachments/assets/bebc1c3a-79a1-4f20-a729-9b438bab6691" />
-
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bebc1c3a-79a1-4f20-a729-9b438bab6691" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f8ee3bfd-1df5-495b-8540-4bf5977fee34" />
 
 ---
 
