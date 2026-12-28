@@ -1,0 +1,15 @@
+# Discord "Listening to..." from ratune.
+# Only ratune is shared; browsers, feishin, mpv, etc. never reach Discord.
+allowed_players = ["player:ratune"]
+
+# Covers are looked up by artist/album. The default also uploads them to
+# catbox.moe (public), so it is left out on purpose.
+[cover.provider]
+provider = ["musicbrainz"]
+
+[player.ratune]
+match_patterns = ["ratune"]
+name = "ratune"
+ignore = false
+allow_streaming = true
+status_display_type = "state"   # the member list shows the artist

@@ -123,9 +123,10 @@ To change the profile later: `chezmoi init --prompt` and then `chezmoi apply`.
 
 # Niri + Noctalia
 
-A scrolling desktop: windows live in an endless strip of columns, and the bar is a row of
-floating islands over the wallpaper. Noctalia generates one palette from the wallpaper and
-pushes it everywhere: bar, panels, desktop widgets, niri borders, kitty and nvim.
+A flat retro look on a scrolling desktop: windows live in an endless strip of columns, square
+and opaque, with a hard offset shadow like paper cutouts on a grid. The bar is made of torn
+paper scraps taped to the top of the screen. One fixed palette, `reze9` (purple, cream, dusty
+pink), goes everywhere: bar, panels, niri borders, kitty, nvim and ratune.
 
 ## Components
 
@@ -137,7 +138,7 @@ pushes it everywhere: bar, panels, desktop widgets, niri borders, kitty and nvim
 | **Shell** | Fish (Eza · Zoxide · Fzf) |
 | **Text Editor** | Neovim (mini.base16 with the noctalia palette) |
 | **Browser** | Zen Browser |
-| **Music** | Feishin (floating scratchpad) |
+| **Music** | ratune (Navidrome in the terminal) and Feishin, both floating scratchpads; mprisence shows ratune on Discord |
 | **File Manager** | Nautilus |
 | **Fetch** | fastfetch (picture logo + `icon → value`) |
 
@@ -145,11 +146,12 @@ pushes it everywhere: bar, panels, desktop widgets, niri borders, kitty and nvim
 
 | Item | Value |
 |------|-------|
-| **Colors** | Generated from the wallpaper (noctalia, `vibrant` scheme, dark) |
+| **Colors** | `noctalia/palettes/reze9.json`: cream shell, dark terminals |
 | **Cursor** | capitaine-cursors (24px) |
-| **Font** | Maple Mono Normal NF (shell, bar, terminal) |
-| **Windows** | Gradient borders, rounded corners, shadows from the palette |
-| **Panels** | Floating frosted glass, rounded screen corners |
+| **Font** | Terminess Nerd Font (shell, bar, terminal) |
+| **Windows** | Square, pink border on the focused one, hard shadow |
+| **Bar** | Paper scraps at the top (`sleepy/recortes`); the native bar hides at the bottom and only holds the tray |
+| **Panels** | Solid cream slabs, square corners |
 
 Noctalia renders the palette through templates (`noctalia/config.toml`):
 
@@ -163,14 +165,15 @@ Noctalia renders the palette through templates (`noctalia/config.toml`):
 
 They live in `~/.local/share/noctalia/plugins` and are written in Luau.
 
-* **sleepy/desk** - the desktop kit:
-  * Desktop cards in one style (CAPS label, glyph, big value, thin bar): clock, weather, system stats, now playing
-  * Bar now-playing with a live audio spectrum; click opens the media + mixer panel
+* **sleepy/recortes** - the paper bar, a layer of its own above the windows:
+  * Left: workspaces, the active one circled in pencil, and what the current one is for
+  * Center: one paper card per column with the icons of its windows, and the focused title
+  * Right: network, volume and clock, plus a cassette that turns while something plays
+    (click = pause, the tape follows the song)
+  * The paper is drawn by `make-assets.py` (pillow, numpy, scipy); the PNGs are already in `assets/`
+* **sleepy/desk** - volume and media panel, opened from the paper bar:
+  * Volume and mic sliders, and a big player with cover and controls
   * MPRIS service over D-Bus events (no playerctl, no polling); follows the player that is playing
-* **sleepy/homelab** - homelab services over Tailscale:
-  * Bar status, dashboard panel (`Super + Shift + X`), desktop card and launcher entries
-  * Services in `homelab.json`: Navidrome, Photoview, Syncthing, Vaultwarden, Glance and a lazymc
-    Minecraft server (shows awake / asleep)
 
 ## Keybinds
 `Super` = ⊞ (Windows key). `Super + F1` shows them all.
@@ -185,8 +188,8 @@ They live in `~/.local/share/noctalia/plugins` and are written in Luau.
 | `Super + a` | Launcher |
 | `Super + c` | Clipboard history |
 | `Super + x` | Control center |
-| `Super + Shift + x` | Homelab dashboard |
-| `Super + m` | Toggle music (Feishin scratchpad) |
+| `Super + m` | Toggle ratune (scratchpad) |
+| `Super + Shift + m` | Toggle Feishin (scratchpad) |
 | `Super + p` / `Super + .` / `Super + ,` | Play-pause / next / previous |
 | `Super + Esc` | Lock screen |
 | `Super + Shift + e` / `PowerButton` | Session menu |
@@ -235,10 +238,12 @@ They live in `~/.local/share/noctalia/plugins` and are written in Luau.
 ## Packages
 
 * **Desktop:** niri, noctalia, xwayland-satellite, capitaine-cursors
-* **Apps:** kitty, zen-browser-bin (AUR), nautilus, feishin, fastfetch
+* **Apps:** kitty, zen-browser-bin (AUR), nautilus, feishin, fastfetch, ratune-bin (AUR), mprisence-bin (AUR)
 * **Audio:** pipewire, wireplumber
-* **Font:** Maple Mono Normal NF (`maplemononormal-nf-unhinted`, AUR)
-* **Homelab:** tailscale
+* **Font:** Terminess Nerd Font (`ttf-terminus-nerd`)
+
+ratune: fill in `url` and `username` in `~/.config/ratune/config.toml` (chezmoi creates it once and
+never overwrites it). The password goes in the keyring: `secret-tool store --label=ratune service ratune`.
 
 ---
 

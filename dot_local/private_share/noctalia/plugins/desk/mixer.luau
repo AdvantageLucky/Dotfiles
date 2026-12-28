@@ -106,7 +106,7 @@ function render()
 		return
 	end
 
-	local audioCard = ui.column({ width = 250, fill = "surface_variant/0.45", radius = 22, padding = 18, gap = 18 }, {
+	local audioCard = ui.column({ width = 250, fill = "surface_variant/0.45", radius = 4, padding = 18, gap = 18 }, {
 		ui.label({ text = "AUDIO", fontSize = 12, fontWeight = "semibold", color = "on_surface_variant" }),
 		volumeRow("VOLUMEN", SINK, "sink", "volume", "volume-off"),
 		volumeRow("MICRÓFONO", SOURCE, "source", "microphone", "microphone-off"),
@@ -115,18 +115,18 @@ function render()
 	local player
 	if not media or not media.player then
 		-- distinct keys per layout (see desk/media.luau): retained nodes keep stale props
-		player = ui.column({ key = "idle", flexGrow = 1, fill = "surface_variant/0.45", radius = 22, padding = 18, align = "center", justify = "center" }, {
+		player = ui.column({ key = "idle", flexGrow = 1, fill = "surface_variant/0.45", radius = 4, padding = 18, align = "center", justify = "center" }, {
 			ui.glyph({ name = "music", size = 34, color = "on_surface_variant" }),
 			ui.label({ text = "nada sonando", color = "on_surface_variant" }),
 		})
 	else
 		local playing = media.status == "Playing"
 		local pos = position()
-		local art = media.cover and ui.image({ key = "cover", path = media.cover, width = 196, height = 196, radius = 20, fit = "cover" })
-			or ui.column({ key = "nocover", width = 196, height = 196, radius = 20, fill = "surface", align = "center", justify = "center" }, {
+		local art = media.cover and ui.image({ key = "cover", path = media.cover, width = 196, height = 196, radius = 4, fit = "cover" })
+			or ui.column({ key = "nocover", width = 196, height = 196, radius = 4, fill = "surface", align = "center", justify = "center" }, {
 				ui.glyph({ name = "music", size = 48, color = "on_surface_variant" }),
 			})
-		player = ui.row({ key = "playing", flexGrow = 1, fill = "surface_variant/0.45", radius = 22, padding = 14, gap = 18, align = "center" }, {
+		player = ui.row({ key = "playing", flexGrow = 1, fill = "surface_variant/0.45", radius = 4, padding = 14, gap = 18, align = "center" }, {
 			art,
 			ui.column({ flexGrow = 1, gap = 6 }, {
 				ui.label({ text = media.title, fontSize = 22, fontWeight = "bold", maxLines = 1 }),

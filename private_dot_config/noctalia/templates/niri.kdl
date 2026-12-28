@@ -2,32 +2,38 @@
 // Included last by config.kdl (optional include), so it overrides the colors of windows/.
 
 layout {
-    focus-ring {
-        off
-    }
-
-    // the gradient spans the whole view: windows sweep through it as they scroll
+    // flat frame: a thick line around every window (pink when focused) and a thin dark
+    // edge around the focused one
     border {
         on
-        width 2
-        active-gradient from="{{colors.primary.default.hex}}" to="{{colors.tertiary.default.hex}}" angle=135 relative-to="workspace-view"
-        inactive-color "{{colors.surface_container_highest.default.hex}}"
+        width 4
+        active-color "{{colors.primary.default.hex}}"
+        inactive-color "{{colors.outline.default.hex}}"
         urgent-color "{{colors.error.default.hex}}"
     }
 
+    focus-ring {
+        on
+        width 2
+        active-color "{{colors.surface.default.hex}}"
+        inactive-color "{{colors.surface.default.hex}}"
+        urgent-color "{{colors.surface.default.hex}}"
+    }
+
+    // hard offset shadow, like a paper cutout lying on the grid
     shadow {
         on
-        softness 30
-        spread 4
-        offset x=0 y=8
-        color "{{colors.shadow.default.hex}}aa"
-        inactive-color "{{colors.shadow.default.hex}}55"
+        softness 0
+        spread 0
+        offset x=7 y=7
+        color "#0d0620cc"
+        inactive-color "#0d062099"
     }
 
     tab-indicator {
         width 4
         gap 6
-        corner-radius 4
+        corner-radius 1
         active-color "{{colors.primary.default.hex}}"
         inactive-color "{{colors.surface_container_highest.default.hex}}"
         urgent-color "{{colors.error.default.hex}}"

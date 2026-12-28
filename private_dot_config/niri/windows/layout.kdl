@@ -1,5 +1,5 @@
     layout {
-        gaps 16 // Gap between windows
+        gaps 16
 
         // the view only scrolls when the focused column does not fit; a lone window sits centered
         center-focused-column "on-overflow"

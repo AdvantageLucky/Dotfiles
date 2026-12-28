@@ -1,11 +1,11 @@
     window-rule {
-        geometry-corner-radius 14 // matches the bar islands
+        geometry-corner-radius 0 // square frames, like the bar tiles
         clip-to-geometry true
     }
 
     window-rule {
         background-effect {
-          blur true
+          blur false
           xray false
         }
     }
@@ -48,10 +48,18 @@
     // clip the blur (and shadow) to the panel's corner radius
     layer-rule {
         match namespace="^noctalia-(panel|attached-panel)$"
-        geometry-corner-radius 20
+        geometry-corner-radius 0
     }
 
-    // jukebox: feishin floats, toggled with Mod+M (scripts/scratchpad.sh)
+    // jukebox: ratune floats, toggled with Mod+M (scripts/scratchpad.sh)
+    window-rule {
+        match app-id="^ratune$"
+        open-floating true
+        default-column-width { proportion 0.6; }
+        default-window-height { proportion 0.7; }
+    }
+
+    // feishin floats too, toggled with Mod+Shift+M
     window-rule {
         match app-id="feishin"
         open-floating true

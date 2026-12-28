@@ -33,5 +33,7 @@ components-list.md
 # @niri profile only: niri + noctalia
 .config/niri
 .config/noctalia
+.config/ratune
+.config/mprisence
 .local/share/noctalia
 {{- end }}

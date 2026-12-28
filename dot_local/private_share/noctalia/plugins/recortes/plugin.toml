@@ -1,0 +1,29 @@
+# Paper scraps bar: three torn pieces of paper on top of the screen instead of a bar.
+#   left    niri workspaces, the active one circled in pencil (click focuses),
+#           its name (niri's, or guessed from the app) and a daisy
+#   center  a paper card per column with its app icons (click focuses the window),
+#           the focused one underlined in pencil, + its title
+#   music   only while something plays: a cassette whose tape follows the song (click = pause)
+#           and the title (click = mixer)
+#   right   network, volume (click = mixer), date and time (click = control center)
+# The scraps are PNGs drawn by make-assets.py. The native bar only keeps the tray.
+
+id = "sleepy/recortes"
+name = "Recortes"
+version = "1.0.0"
+plugin_api = 51
+author = "sleepy"
+license = "MIT"
+dependencies = []
+tags = ["bar", "niri"]
+icon = "scissors"
+description = "A top bar made of torn paper scraps, with a niri minimap."
+
+[[layer]]
+id = "bar"
+entry = "bar.luau"
+layer = "top"
+anchors = ["top", "left", "right"]
+height = 52
+exclusive_zone = 40
+visible = true
